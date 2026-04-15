@@ -1,0 +1,48 @@
+[project]
+name = "ser-test"
+version = "0.1.0"
+description = "Real-time single-speaker emotion recognition pipeline (SER + WhisperLiveKit STT)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.13.0",
+    "fastapi>=0.135.3",
+    "httpx>=0.28.1",
+    "librosa",
+    "nvidia-cublas-cu12>=12.4.5.8",
+    "numpy>=2.4.4",
+    "omegaconf>=2.3.0",
+    "peft>=0.18.1",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "python-multipart>=0.0.24",
+    "scipy>=1.17.1",
+    "soundfile>=0.13.1",
+    "torch>=2.11.0",
+    "transformers>=5.5.3",
+    "uvicorn[standard]>=0.44.0",
+    "whisperlivekit>=0.2.20.post1",
+]
+
+[project.scripts]
+serve-ser = "ser.main:run_dev"
+
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ser = ["static/demo/*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
+
+# uv 관리형 CPython만 사용(자동 다운로드) → include/Python.h 포함, 시스템 python3-dev 의존 최소화
+[tool.uv]
+python-downloads = "automatic"
+python-preference = "only-managed"
